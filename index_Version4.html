@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=850, initial-scale=1">
+  <title>El Armario - Ropa de segunda mano en El Retiro, Antioquia</title>
+  <link rel="icon" type="image/svg+xml" href="https://www.svgrepo.com/show/532420/shirt.svg">
+  <meta name="description" content="Compra y vende ropa de segunda mano en El Retiro, Antioquia. Publica tus prendas y encuentra ofertas únicas en El Armario.">
+  <style>
+    :root {
+      --container-width: 850px;
+      --card-width: 170px;
+      --img-height: 120px;
+      --icon-size: 30px;
+      --header-font-size: 2.7rem;
+      --product-font-size: 1.05rem;
+      --main-padding: 32px;
+      --wa-icon: url('https://cdn-icons-png.flaticon.com/48/733/733585.png');
+      --ig-icon: url('https://cdn-icons-png.flaticon.com/48/2111/2111463.png');
+    }
+    body { margin: 0; background: #f7f4ee; }
+    .container { max-width: var(--container-width); margin: auto; font-family: sans-serif; background: #fcf8f3; border-radius: 16px; box-shadow: 0 2px 20px #e2d5c8; }
+    .header { background: #e8ded2; padding: 48px 20px; text-align: center; border-radius: 16px 16px 0 0; }
+    .header h1 { color: #7e6c55; font-size: var(--header-font-size); margin: 0 0 8px; font-family: serif; letter-spacing: 2px;}
+    .header span { color: #ab9386; font-size: 1.2rem; display: block;}
+    .main { padding: var(--main-padding);}
+    #uploadForm { background: #f3e8d4; padding: 16px 12px; border-radius: 12px; margin-bottom: 28px;}
+    #uploadForm h2 { color: #7e6c55; font-size: 1.1rem; margin: 0 0 10px;}
+    #productGallery { display: flex; gap: 22px; flex-wrap: wrap;}
+    .product-card { background: #f8f4ee; padding: 10px 10px; border-radius: 10px; box-shadow: 0 1px 4px #e2d5c866; text-align: center; width: var(--card-width);}
+    .product-card img { width: 100%; height: var(--img-height); object-fit: cover; border-radius: 7px;}
+    .product-name { margin-top: 7px; color: #7e6c55; font-weight: bold; font-size: var(--product-font-size);}
+    .product-price { color: #ab9386; margin: 4px 0; font-size: var(--product-font-size);}
+    .buy-btn { display: inline-block; margin-top: 8px; padding: 6px 10px; background: #ab9386; color: #fff9f2; border-radius: 4px; text-decoration: none; font-size: 0.97em; }
+    .buy-btn .icon { width: var(--icon-size); height: var(--icon-size); vertical-align: middle; margin-right: 4px; background: var(--wa-icon); background-size: cover; display:inline-block;}
+    .add-cart-btn { display: inline-block; margin-top: 8px; padding: 6px 10px; background: #7e6c55; color: #fff9f2; border-radius: 4px; text-decoration: none; font-size: 0.97em; border: none; cursor:pointer;}
+    .comments-block { background: #efe1ce; padding: 24px 15px 14px 15px; border-radius: 14px; margin: 24px 20px;}
+    .comments-block h2 { color: #7e6c55; font-size: 1.15rem; margin-bottom: 8px;}
+    #commentForm { margin-bottom: 16px;}
+    #userName, #userComment { margin-bottom: 5px; width: 100%; border-radius: 4px; border: 1px solid #e2d5c8; padding: 6px; box-sizing: border-box;}
+    #userComment { margin-bottom: 6px; resize: vertical;}
+    #commentsSection { min-height: 38px; color: #7e6c55;}
+    .comment-card { background: #f3e8d4; margin-bottom: 7px; padding: 6px 10px; border-radius: 8px; color: #7e6c55;}
+    .social-block { text-align: center; padding: 18px 0 26px 0;}
+    .social-block a { display: inline-block; margin: 0 18px; color: #7e6c55; text-decoration: none; font-weight: bold; vertical-align:middle;}
+    .social-block .icon { width: var(--icon-size); height: var(--icon-size); vertical-align: middle; margin-right: 6px; background-size: cover; display:inline-block;}
+    .social-block .wa { background: var(--wa-icon);}
+    .social-block .ig { background: var(--ig-icon);}
+    .nav { display: flex; justify-content: center; gap: 30px; background: #efe1ce; padding: 14px 0; border-radius: 0 0 16px 16px;}
+    .nav a { color: #7e6c55; font-weight: bold; text-decoration: none; padding: 3px 10px; border-radius: 6px;}
+    .nav a:hover, .nav .active { background: #f3e8d4;}
+    @media (max-width: 900px) {
+      .container { max-width: 98vw;}
+      .main, .comments-block { margin: 8px;}
+      .product-card { width: 45vw; min-width: 140px;}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>El Armario</h1>
+      <span>Ropa de segunda mano en El Retiro, Antioquia</span>
+    </div>
+    <nav class="nav">
+      <a href="index.html" class="active">Inicio</a>
+      <a href="carrito.html">Carrito</a>
+      <a href="quienes-somos.html">Quiénes somos</a>
+    </nav>
+
+    <div class="main">
+      <form id="uploadForm" enctype="multipart/form-data">
+        <h2>Carga tu prenda</h2>
+        <input type="file" id="fileInput" accept="image/*" required multiple><br>
+        <input type="text" id="productName" placeholder="Nombre de la prenda" required><br>
+        <input type="number" id="productPrice" placeholder="Precio en COP" required><br>
+        <button type="submit">Agregar</button>
+      </form>
+      <div id="productGallery"></div>
+    </div>
+
+    <div class="comments-block">
+      <h2>Comentarios de usuarios</h2>
+      <form id="commentForm">
+        <input type="text" id="userName" placeholder="Tu nombre (opcional)">
+        <textarea id="userComment" placeholder="Deja tu comentario aquí..." rows="2"></textarea>
+        <button type="submit">Comentar</button>
+      </form>
+      <div id="commentsSection"></div>
+    </div>
+    <div class="social-block">
+      <a href="https://wa.me/573001234567" target="_blank" title="WhatsApp">
+        <span class="icon wa"></span> WhatsApp
+      </a>
+      <a href="https://instagram.com/elarmario_elretiro" target="_blank" title="Instagram">
+        <span class="icon ig"></span> Instagram
+      </a>
+    </div>
+  </div>
+  <script>
+    const phone = "573001234567";
+    const form = document.getElementById('uploadForm');
+    const gallery = document.getElementById('productGallery');
+    let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+    function saveCart() {
+      localStorage.setItem('cart', JSON.stringify(cart));
+    }
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('productName').value;
+      const price = document.getElementById('productPrice').value;
+      const files = document.getElementById('fileInput').files;
+      if(files.length === 0) return;
+      [...files].forEach(file => {
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          const div = document.createElement('div');
+          div.className = "product-card";
+          const msg = encodeURIComponent(`¡Hola! Me interesa la prenda "${name}" que vi en El Armario. ¿Está disponible?`);
+          const waLink = `https://wa.me/${phone}?text=${msg}`;
+          div.innerHTML = `
+            <img src="${e.target.result}" alt="Prenda" />
+            <div class="product-name">${name}</div>
+            <div class="product-price">$${parseInt(price).toLocaleString('es-CO')} COP</div>
+            <a href="${waLink}" target="_blank" class="buy-btn">
+              <span class="icon wa"></span> WhatsApp
+            </a>
+            <button class="add-cart-btn">Agregar al carrito</button>
+          `;
+          div.querySelector('.add-cart-btn').onclick = function() {
+            cart.push({name, price, img: e.target.result});
+            saveCart();
+            alert('¡Prenda agregada al carrito!');
+          };
+          gallery.appendChild(div);
+        }
+        reader.readAsDataURL(file);
+      });
+      form.reset();
+    });
+
+    document.getElementById('commentForm').addEventListener('submit',function(e){
+      e.preventDefault();
+      let name = document.getElementById('userName').value.trim() || "Anónimo";
+      let comment = document.getElementById('userComment').value.trim();
+      if(!comment) return;
+      let cDiv = document.createElement('div');
+      cDiv.className = "comment-card";
+      cDiv.innerHTML = `<b>${name}:</b> ${comment}`;
+      document.getElementById('commentsSection').prepend(cDiv);
+      document.getElementById('commentForm').reset();
+    });
+  </script>
+</body>
+</html>
